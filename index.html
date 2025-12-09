@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সৈয়দ মেহেদী আহমেদ রুমী | কুষ্টিয়া-৪</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- বেসিক রিসেট --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border_box;
+            font-family: 'SolaimanLipi', 'Arial', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- কালার প্যালেট --- */
+        :root {
+            --primary-green: #006a4e;
+            --secondary-red: #f42a41;
+            --dark-gray: #333;
+            --light-gray: #f4f4f4;
+            --white: #fff;
+            --gold: #ffcc00;
+            --fb-blue: #1877F2;
+        }
+
+        /* --- অ্যানিমেশন ক্লাস --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- হেডার --- */
+        header {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        /* --- হিরো সেকশন --- */
+        .hero {
+            background: linear-gradient(rgba(0, 50, 30, 0.85), rgba(0, 106, 78, 0.8)), url('https://via.placeholder.com/1200x600?text=Campaign+Rally');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 85vh;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary-red);
+            color: var(--white);
+            padding: 12px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: transform 0.3s, background 0.3s;
+            box-shadow: 0 4px 15px rgba(244, 42, 65, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .btn:hover {
+            background: #d11a2f;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(244, 42, 65, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(244, 42, 65, 0); } 100% { box-shadow: 0 0 0 0 rgba(244, 42, 65, 0); } }
+
+        /* --- সেকশন টাইটেল স্টাইল --- */
+        .section-header-wrapper {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            display: inline-block;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--secondary-red);
+            bottom: 0;
+            left: 25%;
+        }
+
+        /* --- পরিচিতি সেকশন --- */
+        .about {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .about-img img {
+            width: 80%;
+            max-width: 350px;
+            border-radius: 20px;
+            border: 5px solid var(--primary-green);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: transform 0.4s;
+        }
+
+        .about-img img:hover {
+            transform: scale(1.02) rotate(2deg);
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        /* --- ভিশন কার্ড --- */
+        .vision {
+            padding: 5rem 0;
+            background: var(--light-gray);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid var(--primary-green);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        /* --- মতামত (Testimonials) সেকশন --- */
+        .testimonial-section {
+            padding: 5rem 0;
+            background: linear-gradient(to right, #ffffff, #f1f1f1);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+            border-left: 5px solid var(--secondary-red);
+        }
+        
+        .testimonial-card i {
+            color: #ccc;
+            font-size: 2rem;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .user-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ddd;
+            margin-right: 15px;
+            overflow: hidden;
+        }
+        
+        .user-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- জয়েন ফর্ম --- */
+        .join-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary-green), #004d38);
+            color: white;
+            text-align: center;
+        }
+
+        .join-form {
+            max-width: 500px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .join-form input, .join-form select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .join-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary-red);
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .join-btn:hover {
+            background: #d11a2f;
+        }
+
+        /* --- ফুটার --- */
+        footer {
+            background: #222;
+            color: #ddd;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 5px solid var(--secondary-red);
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            background: var(--fb-blue); 
+            color: var(--white);
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 12px 25px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .social-links a:hover {
+            background: #145dbf;
+            transform: scale(1.1);
+        }
+        
+        .developer-credit {
+            font-size: 0.85rem;
+            margin-top: 15px;
+            opacity: 0.6;
+            letter-spacing: 1px;
+            color: var(--gold);
+        }
+
+        /* --- ফ্লোটিং ফেসবুক বাটন --- */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--fb-blue);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            text-decoration: none;
+            z-index: 2000;
+            transition: transform 0.3s;
+            animation: bounce 2s infinite;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+            background: #145dbf;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* --- রেস্পন্সিভ --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav ul { display: none; } 
+            nav { justify-content: center; }
+            .about-content { flex-direction: column; }
+            .section-title { font-size: 2rem; }
+            .floating-btn { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <h1>সৈয়দ মেহেদী আহমেদ রুমী</h1>
+                <ul>
+                    <li><a href="#home">হোম</a></li>
+                    <li><a href="#about">পরিচিতি</a></li>
+                    <li><a href="#testimonial">মতামত</a></li>
+                    <li><a href="#join">যোগ দিন</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>কুষ্টিয়া-৪ (কুমারখালী-খোকসা)</h1>
+            <p>গণতন্ত্র পুনরুদ্ধার ও উন্নয়নের যাত্রায় ধানের শীষের প্রার্থী</p>
+            <a href="#vision" class="btn"> <i class="fas fa-file-alt"></i> আমাদের ইশতেহার দেখুন</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header-wrapper reveal">
+                <h2 class="section-title">নেতা পরিচিতি</h2>
+            </div>
+            <div class="about-content reveal">
+                <div class="about-img">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.PN-cNn-cmKGDGxsQReeoCAHaHd?rs=1&pid=ImgDetMain&o=7&rm=3" alt="সৈয়দ মেহেদী আহমেদ রুমী">
+                </div>
+                <div class="about-text">
+                    <h3>সৈয়দ মেহেদী আহমেদ রুমী</h3>
+                    <p><strong>সাবেক সফল সংসদ সদস্য ও বিএনপি চেয়ারপারসনের উপদেষ্টা</strong></p>
+                    <br>
+                    <p style="text-align: justify;">শহীদ রাষ্ট্রপতি জিয়াউর রহমানের আদর্শে এবং দেশনেত্রী বেগম খালেদা জিয়ার নির্দেশনায় তিনি কুমারখালী ও খোকসার মানুষের ভাগ্য উন্নয়নে নিরলস পরিশ্রম করে যাচ্ছেন। তিনি কুষ্টিয়া জেলা বিএনপির সভাপতি হিসেবে দীর্ঘ দিন ধরে জাতীয়তাবাদী শক্তির নেতৃত্ব দিয়ে আসছেন।</p>
+                    <br>
+                    <ul style="list-style: none;">
+                        <li><i class="fas fa-check-circle" style="color: var(--primary-green);"></i> জনগণের ভোটে বারবার নির্বাচিত প্রতিনিধি</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--primary-green);"></i> সৎ ও নিষ্ঠাবান রাজনীতিবিদ</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--primary-green);"></i> কুমারখালী-খোকসার উন্নয়নের রূপকার</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vision" class="vision">
+        <div class="container">
+            <div class="section-header-wrapper reveal">
+                <h2 class="section-title">আগামীর প্রতিশ্রুতি</h2>
+            </div>
+            <div class="cards">
+                <div class="card reveal">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>শিক্ষা ও প্রযুক্তি</h3>
+                    <p>আধুনিক শিক্ষা প্রতিষ্ঠান স্থাপন এবং যুব সমাজের জন্য কারিগরি ও আইটি প্রশিক্ষণের ব্যবস্থা করা।</p>
+                </div>
+                <div class="card reveal">
+                    <i class="fas fa-tshirt"></i>
+                    <h3>তাঁত শিল্পের পুনর্জাগরণ</h3>
+                    <p>ঐতিহ্যবাহী তাঁত শিল্পের সমস্যা সমাধান, সহজ শর্তে ঋণ প্রদান ও বাজারজাতকরণে সহায়তা।</p>
+                </div>
+                <div class="card reveal">
+                    <i class="fas fa-road"></i>
+                    <h3>অবকাঠামো উন্নয়ন</h3>
+                    <p>গ্রামীণ রাস্তাঘাট সংস্কার এবং গড়াই নদীর ভাঙন রোধে স্থায়ী বাঁধ নির্মাণ প্রকল্প বাস্তবায়ন।</p>
+                </div>
+                <div class="card reveal">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>সুশাসন ও নিরাপত্তা</h3>
+                    <p>দলমত নির্বিশেষে সকলের জন্য ন্যায়বিচার নিশ্চিত করা এবং সন্ত্রাসমুক্ত নিরাপদ জনপদ গড়ে তোলা।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonial" class="testimonial-section">
+        <div class="container">
+            <div class="section-header-wrapper reveal">
+                <h2 class="section-title">জনগণের মতামত</h2>
+                <p>কুমারখালী ও খোকসার সাধারণ মানুষ কী ভাবছেন</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"রুমী ভাই আমাদের এলাকার অনেক উন্নয়ন করেছেন। গড়াই নদীর বাঁধ উনার আমলেই শক্ত হয়েছিল। এবারও আমরা তাকেই চাই।"</p>
+                    <div class="user-info">
+                        <div class="user-img"><img src="https://via.placeholder.com/50?text=U" alt="User"></div>
+                        <div>
+                            <h4>মোঃ রফিক উদ্দিন</h4>
+                            <small>তাঁত ব্যবসায়ী, কুমারখালী</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"শিক্ষার মান উন্নয়নে তার পরিকল্পনা আমাদের আশাবাদী করে তুলেছে। তরুণদের জন্য তিনি সবসময় কাজ করেন।"</p>
+                    <div class="user-info">
+                        <div class="user-img"><img src="https://via.placeholder.com/50?text=U" alt="User"></div>
+                        <div>
+                            <h4>সাদিয়া আফরিন</h4>
+                            <small>কলেজ ছাত্রী, খোকসা</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"বিএনপি ক্ষমতায় থাকাকালে এই এলাকায় কোনো সন্ত্রাস ছিল না। আমরা শান্তিতে থাকতে চাই, তাই ধানের শীষে ভোট দেব।"</p>
+                    <div class="user-info">
+                        <div class="user-img"><img src="https://via.placeholder.com/50?text=U" alt="User"></div>
+                        <div>
+                            <h4>আব্দুল কাদের</h4>
+                            <small>কৃষক</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="join" class="join-section reveal">
+        <div class="container">
+            <h2>দেশ গড়তে আমাদের সাথে যোগ দিন</h2>
+            <p style="margin-bottom: 20px;">স্বেচ্ছাসেবী হিসেবে কাজ করতে নিচের ফর্মটি পূরণ করুন</p>
+            
+            <form class="join-form" onsubmit="event.preventDefault(); alert('ধন্যবাদ! আপনার তথ্য জমা হয়েছে।');">
+                <input type="text" placeholder="আপনার নাম" required>
+                <input type="tel" placeholder="মোবাইল নাম্বার" required>
+                <select>
+                    <option value="">এলাকা নির্বাচন করুন</option>
+                    <option value="kumarkhali">কুমারখালী</option>
+                    <option value="khoksa">খোকসা</option>
+                </select>
+                <button type="submit" class="join-btn">জমা দিন</button>
+            </form>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h2>যোগাযোগ</h2>
+            <p>নির্বাচনী কার্যালয়: কুমারখালী, কুষ্টিয়া</p>
+            <p>মোবাইল: ০১৭১১-XXXXXX</p>
+            
+            <div class="social-links">
+                <a href="https://facebook.com/mehdiroomy" target="_blank">
+                    <i class="fab fa-facebook-f"></i> ফেসবুক পেজ ভিজিট করুন
+                </a> 
+            </div>
+            
+            <br>
+            <hr style="border: 0; border-top: 1px solid #444; margin: 20px 0;">
+            
+            <p>&copy; ২০২৫ সৈয়দ মেহেদী আহমেদ রুমী নির্বাচন পরিচালনা কমিটি।</p>
+            <p class="developer-credit">Developer Sahim Khan</p>
+        </div>
+    </footer>
+
+    <a href="https://facebook.com/mehdiroomy" target="_blank" class="floating-btn" title="ফেসবুকে যোগাযোগ করুন">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+
+    <script>
+        // স্ক্রল অ্যানিমেশন
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
